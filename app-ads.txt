@@ -1,2 +1,3 @@
 # app-ads.txt — Zikui HaRabim
 # Authorized sellers of ad inventory for apps whose developer website is https://ziikuyharabim-cmd.github.io
+google.com, pub-8989445193808707, DIRECT, f08c47fec0942fa0
