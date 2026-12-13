@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>זיכוי הרבים · שעון שבת</title>
 <meta name="description" content="זיכוי הרבים – אפליקציות לשבת ולחג. שעון שבת: שעון מעורר שמצלצל גם במצב שקט ונעצר לבד.">
-<meta name="theme-color" content="#05070f">
+<meta name="theme-color" content="#060912">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="זיכוי הרבים · שעון שבת">
-<meta property="og:description" content="שעון מעורר לשבת ולחג, שמצלצל ונעצר לבד.">
+<meta property="og:description" content="הכי קל להתעורר בשבת. שעון מעורר שמצלצל ונעצר לבד.">
 <meta property="og:url" content="https://ziikuyharabim-cmd.github.io/">
 <meta property="og:image" content="https://ziikuyharabim-cmd.github.io/assets/img/og.jpg">
 <link rel="icon" type="image/png" href="assets/img/apple-touch-icon.png">
@@ -17,8 +17,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
@@ -27,171 +28,74 @@
 </script>
 </head>
 <body>
-<div id="loader" aria-hidden="true"><div class="loader-ring"></div></div>
-<canvas id="scene" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
 
-<header class="nav">
-  <a class="brand" href="#top" aria-label="זיכוי הרבים – לראש העמוד"><span class="brand-mark"></span>זיכוי הרבים</a>
-  <nav>
-    <a href="#app">שעון שבת</a>
-    <a href="#try">נסו בעצמכם</a>
-    <a href="shabbat-alarm-site/support/">תמיכה</a>
-  </nav>
+<header class="bar" id="bar">
+  <a class="bar-brand" href="#top"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#mark"/></svg>זיכוי הרבים</a>
+  <a class="pill" href="#get" id="getLink">הורדה</a>
 </header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4d2"/><stop offset=".5" stop-color="#f0c36a"/><stop offset="1" stop-color="#b27628"/>
+    </linearGradient>
+    <symbol id="mark" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="57" fill="none" stroke="url(#gold)" stroke-width="2"/>
+      <path d="M60 18c9 15 19 26 19 41a19 19 0 0 1-38 0c0-15 10-26 19-41z" fill="url(#gold)"/>
+      <path d="M60 45c4 7 8 11 8 17a8 8 0 0 1-16 0c0-6 4-10 8-17z" fill="#070b18"/>
+      <rect x="55" y="84" width="10" height="20" rx="3" fill="url(#gold)"/>
+    </symbol>
+  </defs>
+</svg>
+
 <main id="top">
-  <section class="scene hero" data-scene="0">
-    <div class="copy">
-      <p class="kicker reveal">אפליקציות לשבת ולחג</p>
-      <h1 class="reveal">זיכוי<br>הרבים</h1>
-      <p class="lead reveal">כלים קטנים. זכות גדולה.</p>
-      <a class="btn reveal" href="#app">להכיר את שעון שבת</a>
+  <section class="hero" id="hero">
+    <div class="logo" id="logo">
+      <svg class="logo-mark" viewBox="0 0 120 120" role="img" aria-label="סמל זיכוי הרבים"><use href="#mark"/></svg>
+      <h1 class="logo-word">זיכוי הרבים</h1>
+      <span class="logo-line"></span>
     </div>
-    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    <div class="cue" aria-hidden="true"><span></span></div>
   </section>
 
-  <section class="scene" id="app" data-scene="1">
-    <div class="copy">
-      <img class="app-icon reveal" src="assets/img/shabbat-alarm-icon.webp" width="112" height="112" alt="האייקון של שעון שבת">
-      <p class="kicker reveal">האפליקציה הראשונה שלנו</p>
-      <h2 class="reveal">שעון שבת</h2>
-      <p class="lead reveal">שעון מעורר שמצלצל ונעצר לבד.</p>
-      <ul class="pills reveal">
-        <li>בלי אינטרנט</li><li>בלי הרשמה</li><li>iPhone</li><li class="soon">Android בקרוב</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="scene feature" data-scene="2">
-    <div class="copy">
-      <span class="num reveal">01</span>
-      <h2 class="reveal">מצלצל גם במצב שקט</h2>
-      <p class="lead reveal">וגם כשהמסך נעול.</p>
-    </div>
-  </section>
-
-  <section class="scene feature" data-scene="3">
-    <div class="copy">
-      <span class="num reveal">02</span>
-      <h2 class="reveal">ונעצר לבד</h2>
-      <p class="lead reveal">5 שניות עד 3 דקות.<br>בלי לגעת בטלפון.</p>
-    </div>
-  </section>
-
-  <section class="scene feature" data-scene="4">
-    <div class="copy">
-      <span class="num reveal">03</span>
-      <h2 class="reveal">נודניקים אוטומטיים</h2>
-      <p class="lead reveal">עד 5, כל 1–30 דקות.<br>גם הם נעצרים לבד.</p>
-    </div>
-  </section>
-
-  <section class="scene feature" data-scene="5">
-    <div class="copy">
-      <span class="num reveal">04</span>
-      <h2 class="reveal">צליל, רטט או שניהם</h2>
-      <p class="lead reveal">5 צלילים, עם השמעה לדוגמה.</p>
-    </div>
-  </section>
-
-  <section class="scene feature" data-scene="6">
-    <div class="copy">
-      <span class="num reveal">05</span>
-      <h2 class="reveal">כמה שעונים שרוצים</h2>
-      <p class="lead reveal">עם שם לכל אחד.</p>
-    </div>
-  </section>
-
-  <section class="scene feature" data-scene="7">
-    <div class="copy">
-      <span class="num reveal">06</span>
-      <h2 class="reveal">תזכורת בשישי, 12:00</h2>
-      <p class="lead reveal">שלא תשכחו לכוון.</p>
-    </div>
-  </section>
-
-  <section class="scene sim" id="try" data-scene="8">
-    <div class="stage" id="stage" aria-label="סימולציה של שעון שבת. גררו כדי לסובב."></div>
-    <div class="panel" id="panel">
-      <div class="panel-head">
-        <h2>נסו בעצמכם</h2>
-        <p class="muted">כוונו, הפעילו, וצפו.</p>
-      </div>
-
-      <div class="row two">
-        <label class="field"><span>שעה</span><input id="simTime" type="time" value="07:30"></label>
-        <label class="field"><span>שם</span><input id="simLabel" type="text" maxlength="18" value="קימה לתפילה"></label>
-      </div>
-
-      <div class="row">
-        <div class="row-head"><span>משך הצלצול</span><output id="ringOut">30 שנ׳</output></div>
-        <input id="simRing" type="range" min="5" max="180" step="5" value="30" aria-label="משך הצלצול בשניות">
-      </div>
-
-      <div class="row two">
-        <div>
-          <div class="row-head"><span>נודניקים</span></div>
-          <div class="stepper">
-            <button type="button" id="snoozeMinus" aria-label="פחות נודניקים">−</button>
-            <output id="snoozeOut">3</output>
-            <button type="button" id="snoozePlus" aria-label="יותר נודניקים">+</button>
-          </div>
+  <section class="story" id="story">
+    <div class="stage">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="caps">
+        <div class="cap intro" data-step="0">
+          <p class="kicker">המיזם הראשון</p>
+          <h2>שעון שבת</h2>
         </div>
-        <div>
-          <div class="row-head"><span>כל</span><output id="gapOut">5 דק׳</output></div>
-          <input id="simGap" type="range" min="1" max="30" step="1" value="5" aria-label="דקות בין נודניקים">
+        <div class="cap" data-step="2"><span class="n">01</span><h2>קובעים פעם אחת.</h2><p>וסוגרים את המסך. בלי אינטרנט, בלי הרשמה.</p></div>
+        <div class="cap" data-step="3"><span class="n">02</span><h2>מצלצל גם במצב שקט.</h2><p>ונעצר לבד, בלי לגעת בטלפון.</p></div>
+        <div class="cap" data-step="4"><span class="n">03</span><h2>אתם קובעים כמה זמן.</h2><p>5 שניות עד 3 דקות.</p></div>
+        <div class="cap" data-step="5"><span class="n">04</span><h2>נודניקים שנעצרים לבד.</h2><p>עד 5 נודניקים, כל 1 עד 30 דקות.</p></div>
+        <div class="cap" data-step="6"><span class="n">05</span><h2>צליל, רטט, או שניהם.</h2><p>5 צלילים לבחירה.</p></div>
+        <div class="cap" data-step="7"><span class="n">06</span><h2>תזכורת בכל שישי.</h2><p>בשעה 12:00, כדי לא לשכוח לכוון.</p></div>
+        <div class="cap cta" data-step="8">
+          <img class="cta-icon" src="assets/img/icon-512.webp" width="96" height="96" alt="שעון שבת">
+          <h2>הכי קל להתעורר בשבת.</h2>
+          <a class="btn" href="https://apps.apple.com/il/app/id6839754661" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6s1.8-.8 3.3-.8 2 .8 3.3.8 2.2-1.3 3-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.2zM14 5.3c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+            הורדה ב־App Store
+          </a>
+          <p class="fine">חינם · Android בקרוב</p>
         </div>
       </div>
-
-      <div class="row">
-        <div class="row-head"><span>צליל</span><span class="muted small">נגיעה משמיעה</span></div>
-        <div class="chips" id="soundChips" role="radiogroup" aria-label="צליל">
-          <button type="button" role="radio" data-sound="classic" aria-checked="true">צלצול</button>
-          <button type="button" role="radio" data-sound="bell" aria-checked="false">פעמון</button>
-          <button type="button" role="radio" data-sound="soft" aria-checked="false">עדין</button>
-          <button type="button" role="radio" data-sound="melody" aria-checked="false">מנגינה</button>
-          <button type="button" role="radio" data-sound="chirp" aria-checked="false">צפצוף</button>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="segment" id="modeSeg" role="radiogroup" aria-label="סוג ההתראה">
-          <button type="button" role="radio" data-mode="both" aria-checked="true">צליל + רטט</button>
-          <button type="button" role="radio" data-mode="sound" aria-checked="false">צליל</button>
-          <button type="button" role="radio" data-mode="vibrate" aria-checked="false">רטט</button>
-        </div>
-      </div>
-
-      <div class="timeline" id="timeline" aria-hidden="true"><div class="track" id="track"></div><div class="head" id="playhead"></div></div>
-
-      <div class="row actions">
-        <button type="button" class="btn wide" id="simRun">הפעלה</button>
-        <button type="button" class="btn ghost wide" id="simStop" hidden>עצור צלצול</button>
-      </div>
-      <p class="muted small center" id="simNote">הזמן מואץ בהדגמה.</p>
-    </div>
-  </section>
-
-  <section class="scene cta" data-scene="9">
-    <div class="copy center">
-      <img class="app-icon big reveal" src="assets/img/shabbat-alarm-icon.webp" width="160" height="160" alt="">
-      <h2 class="reveal">שעון שבת</h2>
-      <p class="lead reveal">בקרוב ב־App Store.<br>Android בדרך.</p>
-      <div class="links reveal">
-        <a class="btn ghost" href="shabbat-alarm-site/support/">תמיכה</a>
-        <a class="btn ghost" href="shabbat-alarm-site/privacy/">פרטיות</a>
-      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <p><span class="brand-mark"></span> זיכוי הרבים · 2026</p>
-  <p class="muted small">שעון שבת הוא שעון מעורר אישי ואינו מחליף מערכות התרעה רשמיות.</p>
+  <a class="foot-brand" href="#top"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><use href="#mark"/></svg>זיכוי הרבים</a>
+  <nav>
+    <a href="shabbat-alarm-site/support/">תמיכה</a>
+    <a href="shabbat-alarm-site/privacy/">פרטיות</a>
+  </nav>
+  <p>שעון שבת הוא שעון מעורר אישי ואינו מחליף מערכות התרעה רשמיות.</p>
 </footer>
 
-<noscript><style>#loader{display:none}</style></noscript>
 <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
